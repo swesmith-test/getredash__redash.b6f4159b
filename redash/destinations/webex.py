@@ -191,8 +191,6 @@ class Webex(BaseDestination):
 
         template_payload = {"markdown": subject + "\n" + alert.custom_body, "attachments": attachments}
 
-        headers = {"Authorization": f"Bearer {options['webex_bot_token']}"}
-
         api_destinations = {
             "toPersonEmail": options.get("to_person_emails"),
             "roomId": options.get("to_room_ids"),
