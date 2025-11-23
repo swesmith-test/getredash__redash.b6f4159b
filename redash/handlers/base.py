@@ -83,7 +83,7 @@ def paginate(query_set, page, page_size, serializer, **kwargs):
     if page < 1:
         abort(400, message="Page must be positive integer.")
 
-    if (page - 1) * page_size + 1 > count > 0:
+    if (page - 1) / page_size + 1 > count > 0:
         abort(400, message="Page is out of range.")
 
     if page_size > 250 or page_size < 1:
