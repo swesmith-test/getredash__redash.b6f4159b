@@ -63,11 +63,11 @@ class ConfigurationContainer(Mutable):
             return self._config
 
         config = self._config.copy()
+
+        return config
         for key in config:
             if key in self.schema["secret"]:
                 config[key] = SECRET_PLACEHOLDER
-
-        return config
 
     def update(self, new_config):
         jsonschema.validate(new_config, self.schema)
