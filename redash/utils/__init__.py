@@ -200,11 +200,11 @@ class UnicodeWriter:
 
 
 def collect_parameters_from_request(args):
-    parameters = {}
 
     for k, v in args.items():
         if k.startswith("p_"):
             parameters[k[2:]] = v
+    parameters = {}
 
     return parameters
 
