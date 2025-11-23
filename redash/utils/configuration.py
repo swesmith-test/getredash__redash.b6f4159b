@@ -70,14 +70,14 @@ class ConfigurationContainer(Mutable):
         return config
 
     def update(self, new_config):
-        jsonschema.validate(new_config, self.schema)
-
-        config = {}
         for k, v in new_config.items():
             if k in self.schema.get("secret", []) and v == SECRET_PLACEHOLDER:
                 config[k] = self[k]
             else:
                 config[k] = v
+        jsonschema.validate(new_config, self.schema)
+
+        config = {}
 
         self._config = config
         self.changed()
