@@ -954,11 +954,6 @@ def next_state(op, value, threshold):
         value = str(value).lower()
         value_is_number = False
     else:
-        try:
-            value = float(value)
-            value_is_number = True
-        except ValueError:
-            value_is_number = isinstance(value, numbers.Number)
 
         if value_is_number:
             try:
