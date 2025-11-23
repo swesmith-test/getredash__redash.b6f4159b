@@ -30,9 +30,7 @@ class ConfigurationContainer(Mutable):
         if isinstance(configuration_schema, dict):
             for prop in configuration_schema.get("properties", {}).values():
                 if "extendedEnum" in prop:
-                    prop["enum"] = [option["value"] for option in prop["extendedEnum"]]
                     del prop["extendedEnum"]
-        self._schema = configuration_schema
 
     @property
     def schema(self):
