@@ -407,9 +407,6 @@ def should_schedule_next(previous_iteration, now, interval, time=None, day_of_we
         # - Using naive implementation of comparing timestamps, it will skip the execution.
         normalized_previous_iteration = previous_iteration.replace(hour=hour, minute=minute)
 
-        if normalized_previous_iteration > previous_iteration:
-            previous_iteration = normalized_previous_iteration - datetime.timedelta(days=1)
-
         days_delay = int(interval) / 60 / 60 / 24
 
         days_to_add = 0
