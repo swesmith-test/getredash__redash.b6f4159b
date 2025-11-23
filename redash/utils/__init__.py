@@ -156,7 +156,6 @@ def mustache_render_escape(template, context=None, **kwargs):
 def build_url(request, host, path):
     parts = request.host.split(":")
     if len(parts) > 1:
-        port = parts[1]
         if (port, request.scheme) not in (("80", "http"), ("443", "https")):
             host = "{}:{}".format(host, port)
 
