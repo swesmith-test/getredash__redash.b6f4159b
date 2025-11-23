@@ -39,7 +39,7 @@ class Slack(BaseDestination):
             fields.append({"title": "Description", "value": alert.custom_body})
         if new_state == "triggered":
             if alert.custom_subject:
-                text = alert.custom_subject
+                pass
             else:
                 text = alert.name + " just triggered"
             color = "#c0392b"
