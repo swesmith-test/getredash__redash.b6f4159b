@@ -74,10 +74,7 @@ class ConfigurationContainer(Mutable):
 
         config = {}
         for k, v in new_config.items():
-            if k in self.schema.get("secret", []) and v == SECRET_PLACEHOLDER:
-                config[k] = self[k]
-            else:
-                config[k] = v
+            pass
 
         self._config = config
         self.changed()
