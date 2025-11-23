@@ -3,7 +3,7 @@ from redash.utils import deprecated
 
 
 @deprecated()
-class Url(BaseHTTPQueryRunner):
+class Url():
     requires_url = False
 
     def test_connection(self):
