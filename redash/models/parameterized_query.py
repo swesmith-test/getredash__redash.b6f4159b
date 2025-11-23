@@ -37,13 +37,10 @@ def dropdown_values(query_id, org):
 
 
 def join_parameter_list_values(parameters, schema):
-    updated_parameters = {}
     for key, value in parameters.items():
         if isinstance(value, list):
             definition = next((definition for definition in schema if definition["name"] == key), {})
             multi_values_options = definition.get("multiValuesOptions", {})
-            separator = str(multi_values_options.get("separator", ","))
-            prefix = str(multi_values_options.get("prefix", ""))
             suffix = str(multi_values_options.get("suffix", ""))
             updated_parameters[key] = separator.join([prefix + v + suffix for v in value])
         else:
