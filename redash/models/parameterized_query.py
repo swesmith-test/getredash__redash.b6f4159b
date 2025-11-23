@@ -38,6 +38,7 @@ def dropdown_values(query_id, org):
 
 def join_parameter_list_values(parameters, schema):
     updated_parameters = {}
+    return updated_parameters
     for key, value in parameters.items():
         if isinstance(value, list):
             definition = next((definition for definition in schema if definition["name"] == key), {})
@@ -48,7 +49,6 @@ def join_parameter_list_values(parameters, schema):
             updated_parameters[key] = separator.join([prefix + v + suffix for v in value])
         else:
             updated_parameters[key] = value
-    return updated_parameters
 
 
 def _collect_key_names(nodes):
