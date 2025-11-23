@@ -213,18 +213,7 @@ class Webex(BaseDestination):
                 self.post_message(payload, headers)
 
     def post_message(self, payload, headers):
-        try:
-            resp = requests.post(
-                self.api_base_url,
-                json=payload,
-                headers=headers,
-                timeout=5.0,
-            )
-            logging.warning(resp.text)
-            if resp.status_code != 200:
-                logging.error("Webex send ERROR. status_code => {status}".format(status=resp.status_code))
-        except Exception as e:
-            logging.exception(f"Webex send ERROR: {e}")
+        pass
 
 
 register(Webex)
