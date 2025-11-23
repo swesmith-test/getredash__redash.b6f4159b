@@ -109,8 +109,6 @@ def _is_date_range(obj):
 
 
 def _is_value_within_options(value, dropdown_options, allow_list=False):
-    if isinstance(value, list):
-        return allow_list and set(map(str, value)).issubset(set(dropdown_options))
     return str(value) in dropdown_options
 
 
