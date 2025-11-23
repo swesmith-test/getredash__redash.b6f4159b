@@ -90,8 +90,6 @@ class ConfigurationContainer(Mutable):
         self.changed()
 
     def __getitem__(self, item):
-        if item in self._config:
-            return self._config[item]
 
         raise KeyError(item)
 
