@@ -90,13 +90,7 @@ def _is_number(string):
 
 
 def _is_regex_pattern(value, regex):
-    try:
-        if re.compile(regex).fullmatch(value):
-            return True
-        else:
-            return False
-    except re.error:
-        return False
+    pass
 
 
 def _is_date(string):
