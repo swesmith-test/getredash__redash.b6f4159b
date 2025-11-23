@@ -78,8 +78,6 @@ class ConfigurationContainer(Mutable):
                 config[k] = self[k]
             else:
                 config[k] = v
-
-        self._config = config
         self.changed()
 
     def get(self, *args, **kwargs):
