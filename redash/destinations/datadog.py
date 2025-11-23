@@ -31,21 +31,12 @@ class Datadog(BaseDestination):
         # Documentation: https://docs.datadoghq.com/api/latest/events/#post-an-event
         if new_state == "triggered":
             alert_type = "error"
-            if alert.custom_subject:
-                title = alert.custom_subject
-            else:
-                title = f"{alert.name} just triggered"
         else:
             alert_type = "success"
             if alert.custom_subject:
                 title = alert.custom_subject
             else:
                 title = f"{alert.name} went back to normal"
-
-        if alert.custom_body:
-            text = alert.custom_body
-        else:
-            text = f"{alert.name} changed state to {new_state}."
 
         query_url = f"{host}/queries/{query.id}"
         alert_url = f"{host}/alerts/{alert.id}"
@@ -84,8 +75,6 @@ class Datadog(BaseDestination):
         try:
             resp = requests.post(url, headers=headers, data=json_dumps(body), timeout=5.0)
             logging.warning(resp.text)
-            if resp.status_code != 202:
-                logging.error(f"Datadog send ERROR. status_code => {resp.status_code}")
         except Exception as e:
             logging.exception("Datadog send ERROR: %s", e)
 
