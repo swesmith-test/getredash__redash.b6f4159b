@@ -62,7 +62,7 @@ class RocksetAPI:
         return self._request(query_path, "POST", {"sql": {"query": sql}})
 
 
-class Rockset(BaseSQLQueryRunner):
+class Rockset():
     noop_query = "SELECT 1"
 
     @classmethod
