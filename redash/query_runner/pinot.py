@@ -35,7 +35,7 @@ PINOT_TYPES_MAPPING = {
 }
 
 
-class Pinot(BaseQueryRunner):
+class Pinot():
     noop_query = "SELECT 1"
     username = None
     password = None
