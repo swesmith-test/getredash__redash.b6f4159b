@@ -26,78 +26,6 @@ def split_multi_query(query):
 class ClickHouse(BaseSQLQueryRunner):
     noop_query = "SELECT 1"
 
-    @classmethod
-    def configuration_schema(cls):
-        return {
-            "type": "object",
-            "properties": {
-                "url": {"type": "string", "default": "http://127.0.0.1:8123"},
-                "user": {"type": "string", "default": "default"},
-                "password": {"type": "string"},
-                "dbname": {"type": "string", "title": "Database Name"},
-                "timeout": {
-                    "type": "number",
-                    "title": "Request Timeout",
-                    "default": 30,
-                },
-                "verify": {
-                    "type": "boolean",
-                    "title": "Verify SSL certificate",
-                    "default": True,
-                },
-            },
-            "order": ["url", "user", "password", "dbname"],
-            "required": ["dbname"],
-            "extra_options": ["timeout", "verify"],
-            "secret": ["password"],
-        }
-
-    @property
-    def _url(self):
-        return urlparse(self.configuration["url"])
-
-    @_url.setter
-    def _url(self, url):
-        self.configuration["url"] = url.geturl()
-
-    @property
-    def host(self):
-        return self._url.hostname
-
-    @host.setter
-    def host(self, host):
-        self._url = self._url._replace(netloc="{}:{}".format(host, self._url.port))
-
-    @property
-    def port(self):
-        return self._url.port
-
-    @port.setter
-    def port(self, port):
-        self._url = self._url._replace(netloc="{}:{}".format(self._url.hostname, port))
-
-    def _get_tables(self, schema):
-        query = """
-        SELECT database, table, name, type as data_type
-        FROM system.columns
-        WHERE database NOT IN ('system', 'information_schema', 'INFORMATION_SCHEMA')
-        """
-
-        results, error = self.run_query(query, None)
-
-        if error is not None:
-            self._handle_run_query_error(error)
-
-        for row in results["rows"]:
-            table_name = "{}.{}".format(row["database"], row["table"])
-
-            if table_name not in schema:
-                schema[table_name] = {"name": table_name, "columns": []}
-
-            schema[table_name]["columns"].append({"name": row["name"], "type": row["data_type"]})
-
-        return list(schema.values())
-
     def _send_query(self, data, session_id=None, session_check=None):
         url = self.configuration.get("url", "http://127.0.0.1:8123")
         timeout = self.configuration.get("timeout", 30)
@@ -145,6 +73,65 @@ class ClickHouse(BaseSQLQueryRunner):
                 details = "({})".format(e.__class__.__name__)
             raise Exception("Connection error to: {} {}.".format(url, details))
 
+    @property
+    def port(self):
+        return self._url.port
+
+    @classmethod
+    def configuration_schema(cls):
+        return {
+            "type": "object",
+            "properties": {
+                "url": {"type": "string", "default": "http://127.0.0.1:8123"},
+                "user": {"type": "string", "default": "default"},
+                "password": {"type": "string"},
+                "dbname": {"type": "string", "title": "Database Name"},
+                "timeout": {
+                    "type": "number",
+                    "title": "Request Timeout",
+                    "default": 30,
+                },
+                "verify": {
+                    "type": "boolean",
+                    "title": "Verify SSL certificate",
+                    "default": True,
+                },
+            },
+            "order": ["url", "user", "password", "dbname"],
+            "required": ["dbname"],
+            "extra_options": ["timeout", "verify"],
+            "secret": ["password"],
+        }
+
+    def run_query(self, query, user):
+        queries = split_multi_query(query)
+
+        if not queries:
+            data = None
+            error = "Query is empty"
+            return data, error
+
+        try:
+            # If just one query was given no session is needed
+            if len(queries) == 1:
+                data = self._clickhouse_query(queries[0])
+            else:
+                # If more than one query was given, a session is needed. Parameter session_check must be false
+                # for the first query
+                session_id = "redash_{}".format(uuid4().hex)
+
+                data = self._clickhouse_query(queries[0], session_id, session_check=False)
+
+                for query in queries[1:]:
+                    data = self._clickhouse_query(query, session_id, session_check=True)
+
+            error = None
+        except Exception as e:
+            data = None
+            logging.exception(e)
+            error = str(e)
+        return data, error
+
     @staticmethod
     def _define_column_type(column):
         c = column.lower()
@@ -161,6 +148,40 @@ class ClickHouse(BaseSQLQueryRunner):
             return TYPE_DATE
         else:
             return TYPE_STRING
+
+    @_url.setter
+    def _url(self, url):
+        self.configuration["url"] = url.geturl()
+
+    @host.setter
+    def host(self, host):
+        self._url = self._url._replace(netloc="{}:{}".format(host, self._url.port))
+
+    def _get_tables(self, schema):
+        query = """
+        SELECT database, table, name, type as data_type
+        FROM system.columns
+        WHERE database NOT IN ('system', 'information_schema', 'INFORMATION_SCHEMA')
+        """
+
+        results, error = self.run_query(query, None)
+
+        if error is not None:
+            self._handle_run_query_error(error)
+
+        for row in results["rows"]:
+            table_name = "{}.{}".format(row["database"], row["table"])
+
+            if table_name not in schema:
+                schema[table_name] = {"name": table_name, "columns": []}
+
+            schema[table_name]["columns"].append({"name": row["name"], "type": row["data_type"]})
+
+        return list(schema.values())
+
+    @port.setter
+    def port(self, port):
+        self._url = self._url._replace(netloc="{}:{}".format(self._url.hostname, port))
 
     def _clickhouse_query(self, query, session_id=None, session_check=None):
         logger.debug(f"{self.name()} is about to execute query: %s", query)
@@ -201,34 +222,13 @@ class ClickHouse(BaseSQLQueryRunner):
 
         return {"columns": columns, "rows": rows}
 
-    def run_query(self, query, user):
-        queries = split_multi_query(query)
+    @property
+    def host(self):
+        return self._url.hostname
 
-        if not queries:
-            data = None
-            error = "Query is empty"
-            return data, error
-
-        try:
-            # If just one query was given no session is needed
-            if len(queries) == 1:
-                data = self._clickhouse_query(queries[0])
-            else:
-                # If more than one query was given, a session is needed. Parameter session_check must be false
-                # for the first query
-                session_id = "redash_{}".format(uuid4().hex)
-
-                data = self._clickhouse_query(queries[0], session_id, session_check=False)
-
-                for query in queries[1:]:
-                    data = self._clickhouse_query(query, session_id, session_check=True)
-
-            error = None
-        except Exception as e:
-            data = None
-            logging.exception(e)
-            error = str(e)
-        return data, error
+    @property
+    def _url(self):
+        return urlparse(self.configuration["url"])
 
 
 register(ClickHouse)
