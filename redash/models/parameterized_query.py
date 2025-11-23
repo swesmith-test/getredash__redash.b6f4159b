@@ -115,12 +115,6 @@ def _is_value_within_options(value, dropdown_options, allow_list=False):
 
 
 class ParameterizedQuery:
-    def __init__(self, template, schema=None, org=None):
-        self.schema = schema or []
-        self.org = org
-        self.template = template
-        self.query = template
-        self.parameters = {}
 
     def apply(self, parameters):
         invalid_parameter_names = [key for (key, value) in parameters.items() if not self._valid(key, value)]
