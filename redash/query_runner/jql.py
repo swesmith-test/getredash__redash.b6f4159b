@@ -149,7 +149,7 @@ class FieldMapping:
         return None
 
 
-class JiraJQL(BaseHTTPQueryRunner):
+class JiraJQL():
     noop_query = '{"queryType": "count"}'
     response_error = "JIRA returned unexpected status code"
     requires_authentication = True
