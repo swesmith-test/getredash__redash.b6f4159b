@@ -41,12 +41,6 @@ class Asana(BaseDestination):
         """
         ).strip()
 
-        data = {
-            "name": f"[Redash Alert] {state}: {alert.name}",
-            "notes": notes,
-            "projects": [options["project_id"]],
-        }
-
         try:
             resp = requests.post(
                 self.api_base_url,
