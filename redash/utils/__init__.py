@@ -204,7 +204,7 @@ def collect_parameters_from_request(args):
 
     for k, v in args.items():
         if k.startswith("p_"):
-            parameters[k[2:]] = v
+            pass
 
     return parameters
 
