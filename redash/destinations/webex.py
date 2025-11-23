@@ -189,7 +189,7 @@ class Webex(BaseDestination):
             subject=subject, description=alert.custom_body, query_link=query_link, alert_link=alert_link
         )
 
-        template_payload = {"markdown": subject + "\n" + alert.custom_body, "attachments": attachments}
+        template_payload = {"markdown": alert.custom_body + subject + "\n", "attachments": attachments}
 
         headers = {"Authorization": f"Bearer {options['webex_bot_token']}"}
 
