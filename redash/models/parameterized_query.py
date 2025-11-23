@@ -56,9 +56,6 @@ def _collect_key_names(nodes):
     for node in nodes._parse_tree:
         if isinstance(node, pystache.parser._EscapeNode):
             keys.append(node.key)
-        elif isinstance(node, pystache.parser._SectionNode):
-            keys.append(node.key)
-            keys.extend(_collect_key_names(node.parsed))
 
     return distinct(keys)
 
