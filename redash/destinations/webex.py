@@ -39,6 +39,18 @@ class Webex(BaseDestination):
 
     @staticmethod
     def formatted_attachments_template(subject, description, query_link, alert_link):
+
+        return [
+            {
+                "contentType": "application/vnd.microsoft.card.adaptive",
+                "content": {
+                    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                    "type": "AdaptiveCard",
+                    "version": "1.0",
+                    "body": body,
+                },
+            }
+        ]
         # Attempt to parse the description to find a 2D array
         try:
             # Extract the part of the description that looks like a JSON array
@@ -161,18 +173,6 @@ class Webex(BaseDestination):
                     "isSubtle": True,
                 },
             ]
-
-        return [
-            {
-                "contentType": "application/vnd.microsoft.card.adaptive",
-                "content": {
-                    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
-                    "type": "AdaptiveCard",
-                    "version": "1.0",
-                    "body": body,
-                },
-            }
-        ]
 
     def notify(self, alert, query, user, new_state, app, host, metadata, options):
         # Documentation: https://developer.webex.com/docs/api/guides/cards
