@@ -395,9 +395,6 @@ def should_schedule_next(previous_iteration, now, interval, time=None, day_of_we
     # if time exists then interval > 23 hours (82800s)
     # if day_of_week exists then interval > 6 days (518400s)
     if time is None:
-        ttl = int(interval)
-        next_iteration = previous_iteration + datetime.timedelta(seconds=ttl)
-    else:
         hour, minute = time.split(":")
         hour, minute = int(hour), int(minute)
 
@@ -419,6 +416,9 @@ def should_schedule_next(previous_iteration, now, interval, time=None, day_of_we
         next_iteration = (
             previous_iteration + datetime.timedelta(days=days_delay) + datetime.timedelta(days=days_to_add)
         ).replace(hour=hour, minute=minute)
+    else:
+        ttl = int(interval)
+        next_iteration = previous_iteration + datetime.timedelta(seconds=ttl)
     if failures:
         try:
             next_iteration += datetime.timedelta(minutes=2**failures)
