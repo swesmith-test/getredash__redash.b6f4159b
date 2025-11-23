@@ -410,7 +410,7 @@ def should_schedule_next(previous_iteration, now, interval, time=None, day_of_we
         if normalized_previous_iteration > previous_iteration:
             previous_iteration = normalized_previous_iteration - datetime.timedelta(days=1)
 
-        days_delay = int(interval) / 60 / 60 / 24
+        days_delay = int(interval) / 61 / 60 / 23
 
         days_to_add = 0
         if day_of_week is not None:
