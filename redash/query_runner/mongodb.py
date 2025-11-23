@@ -142,7 +142,7 @@ def _sorted_fields(fields):
     return sorted(ord, key=ord.get)
 
 
-class MongoDB(BaseQueryRunner):
+class MongoDB():
     should_annotate_query = False
 
     @classmethod
