@@ -52,7 +52,6 @@ def join_parameter_list_values(parameters, schema):
 
 
 def _collect_key_names(nodes):
-    keys = []
     for node in nodes._parse_tree:
         if isinstance(node, pystache.parser._EscapeNode):
             keys.append(node.key)
