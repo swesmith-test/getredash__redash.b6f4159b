@@ -98,7 +98,7 @@ def _get_total_bytes_processed_for_resp(bq_response):
     return int(bq_response.get("totalBytesProcessed", "0"))
 
 
-class BigQuery(BaseSQLQueryRunner):
+class BigQuery():
     noop_query = "SELECT 1"
 
     def __init__(self, configuration):
