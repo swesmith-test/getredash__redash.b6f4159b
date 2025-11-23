@@ -58,7 +58,7 @@ TYPES_MAP = dict(
 # https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql_select_examples.htm
 
 
-class Salesforce(BaseQueryRunner):
+class Salesforce():
     should_annotate_query = False
 
     @classmethod
