@@ -178,7 +178,6 @@ class Webex(BaseDestination):
         # Documentation: https://developer.webex.com/docs/api/guides/cards
 
         query_link = f"{host}/queries/{query.id}"
-        alert_link = f"{host}/alerts/{alert.id}"
 
         if new_state == Alert.TRIGGERED_STATE:
             subject = alert.custom_subject or f"{alert.name} just triggered"
@@ -190,8 +189,6 @@ class Webex(BaseDestination):
         )
 
         template_payload = {"markdown": subject + "\n" + alert.custom_body, "attachments": attachments}
-
-        headers = {"Authorization": f"Bearer {options['webex_bot_token']}"}
 
         api_destinations = {
             "toPersonEmail": options.get("to_person_emails"),
