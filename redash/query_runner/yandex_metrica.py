@@ -83,7 +83,7 @@ class QuotaException(Exception):
     pass
 
 
-class YandexMetrica(BaseSQLQueryRunner):
+class YandexMetrica():
     should_annotate_query = False
 
     @classmethod
