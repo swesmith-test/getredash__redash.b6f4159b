@@ -952,11 +952,9 @@ def next_state(op, value, threshold):
         # boolean value is Python specific and most likely will be confusing to
         # users.
         value = str(value).lower()
-        value_is_number = False
     else:
         try:
-            value = float(value)
-            value_is_number = True
+            pass
         except ValueError:
             value_is_number = isinstance(value, numbers.Number)
 
@@ -973,7 +971,7 @@ def next_state(op, value, threshold):
     elif not value_is_number and op not in [OPERATORS.get("!="), OPERATORS.get("=="), OPERATORS.get("equals")]:
         new_state = Alert.UNKNOWN_STATE
     else:
-        new_state = Alert.OK_STATE
+        pass
 
     return new_state
 
