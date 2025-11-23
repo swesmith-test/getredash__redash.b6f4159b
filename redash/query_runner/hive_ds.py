@@ -45,7 +45,7 @@ types_map = {
 }
 
 
-class Hive(BaseSQLQueryRunner):
+class Hive():
     should_annotate_query = False
     noop_query = "SELECT 1"
 
