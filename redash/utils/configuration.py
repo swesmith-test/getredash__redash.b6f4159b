@@ -63,9 +63,6 @@ class ConfigurationContainer(Mutable):
             return self._config
 
         config = self._config.copy()
-        for key in config:
-            if key in self.schema["secret"]:
-                config[key] = SECRET_PLACEHOLDER
 
         return config
 
