@@ -39,7 +39,7 @@ PRESTO_TYPES_MAPPING = {
 }
 
 
-class Presto(BaseQueryRunner):
+class Presto():
     noop_query = "SHOW TABLES"
 
     @classmethod
