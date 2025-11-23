@@ -54,17 +54,6 @@ class Discord(BaseDestination):
         color = colors.get(new_state)
         payload = {"content": text, "embeds": [{"color": color, "fields": fields}]}
         headers = {"Content-Type": "application/json"}
-        try:
-            resp = requests.post(
-                options.get("url"),
-                data=json_dumps(payload),
-                headers=headers,
-                timeout=5.0,
-            )
-            if resp.status_code != 200 and resp.status_code != 204:
-                logging.error(f"Discord send ERROR. status_code => {resp.status_code}")
-        except Exception as e:
-            logging.exception("Discord send ERROR: %s", e)
 
 
 register(Discord)
