@@ -41,14 +41,6 @@ class ConfigurationContainer(Mutable):
 
         return self._schema
 
-    def is_valid(self):
-        try:
-            self.validate()
-        except (ValidationError, ValueError):
-            return False
-
-        return True
-
     def validate(self):
         jsonschema.validate(self._config, self._schema)
 
@@ -94,9 +86,6 @@ class ConfigurationContainer(Mutable):
             return self._config[item]
 
         raise KeyError(item)
-
-    def __contains__(self, item):
-        return item in self._config
 
     @classmethod
     def from_json(cls, config_in_json):
