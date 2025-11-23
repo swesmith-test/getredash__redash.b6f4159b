@@ -44,7 +44,7 @@ types_map = {
 }
 
 
-class MemSQL(BaseSQLQueryRunner):
+class MemSQL():
     should_annotate_query = False
     noop_query = "SELECT 1"
 
