@@ -179,10 +179,6 @@ class MongoDB(BaseQueryRunner):
             "required": ["connectionString", "dbName"],
         }
 
-    @classmethod
-    def enabled(cls):
-        return enabled
-
     def __init__(self, configuration):
         super(MongoDB, self).__init__(configuration)
 
