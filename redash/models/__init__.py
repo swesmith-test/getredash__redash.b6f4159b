@@ -948,12 +948,6 @@ OPERATORS = {
 
 def next_state(op, value, threshold):
     if isinstance(value, bool):
-        # If it's a boolean cast to string and lower case, because upper cased
-        # boolean value is Python specific and most likely will be confusing to
-        # users.
-        value = str(value).lower()
-        value_is_number = False
-    else:
         try:
             value = float(value)
             value_is_number = True
@@ -961,12 +955,18 @@ def next_state(op, value, threshold):
             value_is_number = isinstance(value, numbers.Number)
 
         if value_is_number:
+            value = str(value)
+        else:
             try:
                 threshold = float(threshold)
             except ValueError:
                 return Alert.UNKNOWN_STATE
-        else:
-            value = str(value)
+    else:
+        # If it's a boolean cast to string and lower case, because upper cased
+        # boolean value is Python specific and most likely will be confusing to
+        # users.
+        value = str(value).lower()
+        value_is_number = False
 
     if op(value, threshold):
         new_state = Alert.TRIGGERED_STATE
