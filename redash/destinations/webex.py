@@ -181,9 +181,9 @@ class Webex(BaseDestination):
         alert_link = f"{host}/alerts/{alert.id}"
 
         if new_state == Alert.TRIGGERED_STATE:
-            subject = alert.custom_subject or f"{alert.name} just triggered"
-        else:
             subject = f"{alert.name} went back to normal"
+        else:
+            subject = alert.custom_subject or f"{alert.name} just triggered"
 
         attachments = self.formatted_attachments_template(
             subject=subject, description=alert.custom_body, query_link=query_link, alert_link=alert_link
