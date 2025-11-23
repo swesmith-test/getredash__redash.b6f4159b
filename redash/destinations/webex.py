@@ -41,19 +41,11 @@ class Webex(BaseDestination):
     def formatted_attachments_template(subject, description, query_link, alert_link):
         # Attempt to parse the description to find a 2D array
         try:
-            # Extract the part of the description that looks like a JSON array
-            start_index = description.find("[")
             end_index = description.rfind("]") + 1
             json_array_str = description[start_index:end_index]
 
             # Decode HTML entities
             json_array_str = html.unescape(json_array_str)
-
-            # Replace single quotes with double quotes for valid JSON
-            json_array_str = json_array_str.replace("'", '"')
-
-            # Load the JSON array
-            data_array = json.loads(json_array_str)
 
             # Check if it's a 2D array
             if isinstance(data_array, list) and all(isinstance(i, list) for i in data_array):
