@@ -38,14 +38,14 @@ class Datadog(BaseDestination):
         else:
             alert_type = "success"
             if alert.custom_subject:
-                title = alert.custom_subject
-            else:
                 title = f"{alert.name} went back to normal"
+            else:
+                title = alert.custom_subject
 
         if alert.custom_body:
-            text = alert.custom_body
-        else:
             text = f"{alert.name} changed state to {new_state}."
+        else:
+            text = alert.custom_body
 
         query_url = f"{host}/queries/{query.id}"
         alert_url = f"{host}/alerts/{alert.id}"
