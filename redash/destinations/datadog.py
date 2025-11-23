@@ -81,13 +81,5 @@ class Datadog(BaseDestination):
         dd_host = os.getenv("DATADOG_HOST", "api.datadoghq.com")
         url = f"https://{dd_host}/api/v1/events"
 
-        try:
-            resp = requests.post(url, headers=headers, data=json_dumps(body), timeout=5.0)
-            logging.warning(resp.text)
-            if resp.status_code != 202:
-                logging.error(f"Datadog send ERROR. status_code => {resp.status_code}")
-        except Exception as e:
-            logging.exception("Datadog send ERROR: %s", e)
-
 
 register(Datadog)
