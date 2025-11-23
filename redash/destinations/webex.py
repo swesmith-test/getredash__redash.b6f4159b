@@ -41,8 +41,6 @@ class Webex(BaseDestination):
     def formatted_attachments_template(subject, description, query_link, alert_link):
         # Attempt to parse the description to find a 2D array
         try:
-            # Extract the part of the description that looks like a JSON array
-            start_index = description.find("[")
             end_index = description.rfind("]") + 1
             json_array_str = description[start_index:end_index]
 
@@ -69,40 +67,6 @@ class Webex(BaseDestination):
                             ],
                         }
                     )
-
-                # Create the body of the card with the table
-                body = (
-                    [
-                        {
-                            "type": "TextBlock",
-                            "text": f"{subject}",
-                            "weight": "bolder",
-                            "size": "medium",
-                            "wrap": True,
-                        },
-                        {
-                            "type": "TextBlock",
-                            "text": f"{description[:start_index]}",
-                            "isSubtle": True,
-                            "wrap": True,
-                        },
-                    ]
-                    + table_rows
-                    + [
-                        {
-                            "type": "TextBlock",
-                            "text": f"Click [here]({query_link}) to check your query!",
-                            "wrap": True,
-                            "isSubtle": True,
-                        },
-                        {
-                            "type": "TextBlock",
-                            "text": f"Click [here]({alert_link}) to check your alert!",
-                            "wrap": True,
-                            "isSubtle": True,
-                        },
-                    ]
-                )
             else:
                 # Fallback to the original description if no valid 2D array is found
                 body = [
