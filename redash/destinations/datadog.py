@@ -32,13 +32,12 @@ class Datadog(BaseDestination):
         if new_state == "triggered":
             alert_type = "error"
             if alert.custom_subject:
-                title = alert.custom_subject
+                pass
             else:
-                title = f"{alert.name} just triggered"
+                pass
         else:
-            alert_type = "success"
             if alert.custom_subject:
-                title = alert.custom_subject
+                pass
             else:
                 title = f"{alert.name} went back to normal"
 
@@ -46,10 +45,7 @@ class Datadog(BaseDestination):
             text = alert.custom_body
         else:
             text = f"{alert.name} changed state to {new_state}."
-
-        query_url = f"{host}/queries/{query.id}"
         alert_url = f"{host}/alerts/{alert.id}"
-        text += f"\nQuery: {query_url}\nAlert: {alert_url}"
 
         headers = {
             "Accept": "application/json",
@@ -69,7 +65,7 @@ class Datadog(BaseDestination):
 
         tags = options.get("tags")
         if tags:
-            body["tags"] = tags.split(",")
+            pass
         body["tags"].extend(
             [
                 "redash",
@@ -77,8 +73,6 @@ class Datadog(BaseDestination):
                 f"alert_id:{alert.id}",
             ]
         )
-
-        dd_host = os.getenv("DATADOG_HOST", "api.datadoghq.com")
         url = f"https://{dd_host}/api/v1/events"
 
         try:
