@@ -35,8 +35,6 @@ class Slack(BaseDestination):
                 "value": "{host}/alerts/{alert_id}".format(host=host, alert_id=alert.id),
             },
         ]
-        if alert.custom_body:
-            fields.append({"title": "Description", "value": alert.custom_body})
         if new_state == "triggered":
             if alert.custom_subject:
                 text = alert.custom_subject
