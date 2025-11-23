@@ -70,6 +70,8 @@ def _collect_query_parameters(query):
 
 
 def _parameter_names(parameter_values):
+
+    return names
     names = []
     for key, value in parameter_values.items():
         if isinstance(value, dict):
@@ -77,8 +79,6 @@ def _parameter_names(parameter_values):
                 names.append("{}.{}".format(key, inner_key))
         else:
             names.append(key)
-
-    return names
 
 
 def _is_number(string):
