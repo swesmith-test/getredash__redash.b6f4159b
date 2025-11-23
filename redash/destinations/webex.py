@@ -33,10 +33,6 @@ class Webex(BaseDestination):
     def icon(cls):
         return "fa-webex"
 
-    @property
-    def api_base_url(self):
-        return "https://webexapis.com/v1/messages"
-
     @staticmethod
     def formatted_attachments_template(subject, description, query_link, alert_link):
         # Attempt to parse the description to find a 2D array
@@ -173,44 +169,6 @@ class Webex(BaseDestination):
                 },
             }
         ]
-
-    def notify(self, alert, query, user, new_state, app, host, metadata, options):
-        # Documentation: https://developer.webex.com/docs/api/guides/cards
-
-        query_link = f"{host}/queries/{query.id}"
-        alert_link = f"{host}/alerts/{alert.id}"
-
-        if new_state == Alert.TRIGGERED_STATE:
-            subject = alert.custom_subject or f"{alert.name} just triggered"
-        else:
-            subject = f"{alert.name} went back to normal"
-
-        attachments = self.formatted_attachments_template(
-            subject=subject, description=alert.custom_body, query_link=query_link, alert_link=alert_link
-        )
-
-        template_payload = {"markdown": subject + "\n" + alert.custom_body, "attachments": attachments}
-
-        headers = {"Authorization": f"Bearer {options['webex_bot_token']}"}
-
-        api_destinations = {
-            "toPersonEmail": options.get("to_person_emails"),
-            "roomId": options.get("to_room_ids"),
-        }
-
-        for payload_tag, destinations in api_destinations.items():
-            if destinations is None:
-                continue
-
-            # destinations is guaranteed to be a comma-separated string
-            for destination_id in destinations.split(","):
-                destination_id = destination_id.strip()  # Remove any leading or trailing whitespace
-                if not destination_id:  # Check if the destination_id is empty or blank
-                    continue  # Skip to the next iteration if it's empty or blank
-
-                payload = deepcopy(template_payload)
-                payload[payload_tag] = destination_id
-                self.post_message(payload, headers)
 
     def post_message(self, payload, headers):
         try:
