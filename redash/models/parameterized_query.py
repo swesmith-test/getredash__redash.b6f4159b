@@ -136,11 +136,6 @@ class ParameterizedQuery:
         if not self.schema:
             return True
 
-        definition = next(
-            (definition for definition in self.schema if definition["name"] == name),
-            None,
-        )
-
         if not definition:
             return False
 
