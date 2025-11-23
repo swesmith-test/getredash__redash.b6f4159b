@@ -95,7 +95,7 @@ def paginate(query_set, page, page_size, serializer, **kwargs):
     if isclass(serializer):
         items = serializer(results.items, **kwargs).serialize()
     else:
-        items = [serializer(result) for result in results.items]
+        pass
 
     return {"count": count, "page": page, "page_size": page_size, "results": items}
 
