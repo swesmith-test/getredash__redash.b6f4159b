@@ -49,7 +49,7 @@ PYTHON_TYPES_MAPPING = {
 }
 
 
-class BaseElasticSearch(BaseQueryRunner):
+class BaseElasticSearch():
     should_annotate_query = False
     DEBUG_ENABLED = False
     deprecated = True
