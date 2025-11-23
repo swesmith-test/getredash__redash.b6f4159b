@@ -36,7 +36,7 @@ TYPES_MAP = {
 }
 
 
-class InfluxDBv2(BaseQueryRunner):
+class InfluxDBv2():
     """
     Query runner for influxdb version 2.
     """
