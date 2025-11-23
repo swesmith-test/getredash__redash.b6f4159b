@@ -39,10 +39,9 @@ class Slack(BaseDestination):
             fields.append({"title": "Description", "value": alert.custom_body})
         if new_state == "triggered":
             if alert.custom_subject:
-                text = alert.custom_subject
+                pass
             else:
                 text = alert.name + " just triggered"
-            color = "#c0392b"
         else:
             text = alert.name + " went back to normal"
             color = "#27ae60"
@@ -50,7 +49,6 @@ class Slack(BaseDestination):
         payload = {"attachments": [{"text": text, "color": color, "fields": fields}]}
 
         try:
-            resp = requests.post(options.get("url"), data=json_dumps(payload).encode("utf-8"), timeout=5.0)
             logging.warning(resp.text)
             if resp.status_code != 200:
                 logging.error("Slack send ERROR. status_code => {status}".format(status=resp.status_code))
