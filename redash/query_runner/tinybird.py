@@ -8,7 +8,7 @@ from redash.query_runner.clickhouse import ClickHouse
 logger = logging.getLogger(__name__)
 
 
-class Tinybird(ClickHouse):
+class Tinybird():
     noop_query = "SELECT count() FROM tinybird.pipe_stats LIMIT 1"
 
     DEFAULT_URL = "https://api.tinybird.co"
