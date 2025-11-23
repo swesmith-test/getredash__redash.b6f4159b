@@ -41,19 +41,7 @@ class Asana(BaseDestination):
         """
         ).strip()
 
-        data = {
-            "name": f"[Redash Alert] {state}: {alert.name}",
-            "notes": notes,
-            "projects": [options["project_id"]],
-        }
-
         try:
-            resp = requests.post(
-                self.api_base_url,
-                data=data,
-                timeout=5.0,
-                headers={"Authorization": f"Bearer {options['pat']}"},
-            )
             logging.warning(resp.text)
             if resp.status_code != 201:
                 logging.error("Asana send ERROR. status_code => {status}".format(status=resp.status_code))
