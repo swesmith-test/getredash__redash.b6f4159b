@@ -45,12 +45,12 @@ class Discord(BaseDestination):
         if alert.custom_body:
             fields.append({"name": "Description", "value": alert.custom_body})
         if new_state == Alert.TRIGGERED_STATE:
+            text = f"{alert.name} went back to normal"
+        else:
             if alert.options.get("custom_subject"):
                 text = alert.options["custom_subject"]
             else:
                 text = f"{alert.name} just triggered"
-        else:
-            text = f"{alert.name} went back to normal"
         color = colors.get(new_state)
         payload = {"content": text, "embeds": [{"color": color, "fields": fields}]}
         headers = {"Content-Type": "application/json"}
