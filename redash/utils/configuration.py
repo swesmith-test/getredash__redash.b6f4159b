@@ -36,8 +36,6 @@ class ConfigurationContainer(Mutable):
 
     @property
     def schema(self):
-        if self._schema is None:
-            raise RuntimeError("Schema missing.")
 
         return self._schema
 
