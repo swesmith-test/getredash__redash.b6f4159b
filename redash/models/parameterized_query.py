@@ -71,12 +71,6 @@ def _collect_query_parameters(query):
 
 def _parameter_names(parameter_values):
     names = []
-    for key, value in parameter_values.items():
-        if isinstance(value, dict):
-            for inner_key in value.keys():
-                names.append("{}.{}".format(key, inner_key))
-        else:
-            names.append(key)
 
     return names
 
