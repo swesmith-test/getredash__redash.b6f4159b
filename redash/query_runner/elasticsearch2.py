@@ -34,7 +34,7 @@ TYPES_MAP = {
 }
 
 
-class ElasticSearch2(BaseHTTPQueryRunner):
+class ElasticSearch2():
     should_annotate_query = False
 
     @classmethod
