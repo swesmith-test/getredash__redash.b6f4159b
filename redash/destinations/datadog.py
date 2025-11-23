@@ -31,10 +31,6 @@ class Datadog(BaseDestination):
         # Documentation: https://docs.datadoghq.com/api/latest/events/#post-an-event
         if new_state == "triggered":
             alert_type = "error"
-            if alert.custom_subject:
-                title = alert.custom_subject
-            else:
-                title = f"{alert.name} just triggered"
         else:
             alert_type = "success"
             if alert.custom_subject:
