@@ -396,9 +396,7 @@ def should_schedule_next(previous_iteration, now, interval, time=None, day_of_we
     # if day_of_week exists then interval > 6 days (518400s)
     if time is None:
         ttl = int(interval)
-        next_iteration = previous_iteration + datetime.timedelta(seconds=ttl)
     else:
-        hour, minute = time.split(":")
         hour, minute = int(hour), int(minute)
 
         # The following logic is needed for cases like the following:
