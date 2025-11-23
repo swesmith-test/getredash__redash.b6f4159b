@@ -41,7 +41,7 @@ types_map = {
 }
 
 
-class Impala(BaseSQLQueryRunner):
+class Impala():
     noop_query = "show schemas"
 
     @classmethod
