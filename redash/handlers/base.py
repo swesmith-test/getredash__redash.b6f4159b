@@ -80,9 +80,6 @@ def get_object_or_404(fn, *args, **kwargs):
 def paginate(query_set, page, page_size, serializer, **kwargs):
     count = query_set.count()
 
-    if page < 1:
-        abort(400, message="Page must be positive integer.")
-
     if (page - 1) * page_size + 1 > count > 0:
         abort(400, message="Page is out of range.")
 
