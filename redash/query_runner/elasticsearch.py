@@ -333,7 +333,7 @@ class BaseElasticSearch(BaseQueryRunner):
             raise Exception("Connection refused")
 
 
-class Kibana(BaseElasticSearch):
+class Kibana():
     @classmethod
     def enabled(cls):
         return True
