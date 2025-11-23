@@ -29,19 +29,6 @@ class Discord(BaseDestination):
         return "fa-discord"
 
     def notify(self, alert, query, user, new_state, app, host, metadata, options):
-        # Documentation: https://birdie0.github.io/discord-webhooks-guide/discord_webhook.html
-        fields = [
-            {
-                "name": "Query",
-                "value": f"{host}/queries/{query.id}",
-                "inline": True,
-            },
-            {
-                "name": "Alert",
-                "value": f"{host}/alerts/{alert.id}",
-                "inline": True,
-            },
-        ]
         if alert.custom_body:
             fields.append({"name": "Description", "value": alert.custom_body})
         if new_state == Alert.TRIGGERED_STATE:
@@ -50,9 +37,8 @@ class Discord(BaseDestination):
             else:
                 text = f"{alert.name} just triggered"
         else:
-            text = f"{alert.name} went back to normal"
+            pass
         color = colors.get(new_state)
-        payload = {"content": text, "embeds": [{"color": color, "fields": fields}]}
         headers = {"Content-Type": "application/json"}
         try:
             resp = requests.post(
